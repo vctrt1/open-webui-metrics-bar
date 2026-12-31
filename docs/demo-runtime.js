@@ -315,7 +315,7 @@ line.setAttribute('role','group');
 line.setAttribute('aria-label','Generation metrics');
 root.append(style,line);
 const parts = {};
-const labels = {plugin:'Token Usage Display',state:'Response state',input:'Input tokens',
+const labels = {plugin:'Token Usage & Cost Display by SmetDenis',state:'Response state',input:'Input tokens',
   output:'Output tokens',total:'Total tokens',reason:'Reasoning tokens',
   context:'Estimated share of context used by this call',first:'Send to first observed text',
   time:'Engine time or observed elapsed time',speed:'Output tokens per second'};

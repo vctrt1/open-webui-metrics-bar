@@ -8,6 +8,12 @@ Keep the latest reply’s token counts, speed and timing next to the message box
 
 **Try it offline.** Extract the entire ZIP and open [docs/demo.html](docs/demo.html) in a browser. Choose **Three-call example** to open the breakdown. You can also replay a simulated response, switch themes or preview a plugin result. The example uses the real renderer with a simulated event source. It never connects to a server. The image above is an illustration.
 
+## Credit
+
+Thanks to [SmetDenis](https://github.com/SmetDenis) for creating [Token Usage & Cost Display](https://github.com/SmetDenis/openwebui-token-usage-display). This project started with a simple goal of keeping that filter’s statistics in view while reading long replies.
+
+If you use the [filter from the Open WebUI community](https://openwebui.com/posts/token_usage_display_a94ea72f), Metrics Bar can mirror its status line beside the message box. The filter provides the figures shown in that line, including any costs. Metrics Bar also works independently with usage data reported by your backend.
+
 ## Install with Docker Compose
 
 The existing Open WebUI service serves the bar to everyone. It keeps the original image’s startup command. Use an Open WebUI image with Python, a writable /app/build directory during build and a site served at the domain root.
@@ -76,7 +82,7 @@ For other settings edit the `options` block in metrics-bar.js. Leave the context
 | Option | Default | Effect |
 | --- | --- | --- |
 | `above` | false | Place the bar above the composer when true |
-| `mirrorPlugin` | true | Prefer a recognized Token Usage Display status. Set false for individual native fields |
+| `mirrorPlugin` | true | Prefer a recognized Token Usage & Cost Display status. Set false for individual native fields |
 | `hideDuplicate` | true | Hide the latest matching status row and its dedicated toggle while the plugin copy is visible |
 | `fields` | All eight | Remove names to hide native fields. Order stays fixed |
 | `decimals` | 1 | Decimal places for native speed, time and percentage, from 0 to 3 |
@@ -99,7 +105,7 @@ Plugin mode displays the entire matching line unchanged except for a trailing de
 | --- | --- |
 | OpenAI-style usage, llama.cpp timings and Ollama counters | Synthetic unit tests |
 | Saved chats, Socket.IO events, chat switching and late plugin status | Simulated page and API tests |
-| Token Usage Display | Tested against the supplied status text and representative DOM structure |
+| Token Usage & Cost Display | Tested against the supplied status text and representative DOM structure |
 | Docker Compose with Open WebUI and Strata | Tested in a self-hosted deployment with a configured model limit, saved chats, interactive tool calls and browser reload |
 | Temporary chats, parallel models, tools without identifying metadata | Unsupported or incomplete |
 
@@ -124,4 +130,4 @@ node tests/build-demo.js
 node --check docs/demo-runtime.js
 ```
 
-Regenerate the demo after renderer changes. See [contributing and release checks](CONTRIBUTING.md) and [changes](CHANGELOG.md). This project is independent of Open WebUI and the Token Usage Display author. It includes neither project’s source code.
+Regenerate the demo after renderer changes. See [contributing and release checks](CONTRIBUTING.md) and [changes](CHANGELOG.md). This project is independent of Open WebUI and SmetDenis. Neither project’s source code is bundled.
