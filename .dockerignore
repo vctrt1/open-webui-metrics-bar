@@ -1,0 +1,7 @@
+*
+!metrics-bar.js
+!server/
+server/*
+!server/inject.py
+!Dockerfile
+!model-context.json

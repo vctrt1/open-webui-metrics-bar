@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>v1.0.0 native storage check</title>
+<style>body{max-width:800px;margin:8em auto;padding:2em;font:16px system-ui;color:#163540}form{padding:28px;border:1px solid #bbbbbb;border-radius:20px}output{font-weight:600}button{font:inherit;padding:8px}</style>
+<h1>Local metrics check</h1>
+<p>Standalone renderer, browser storage and a synthetic saved reply. No model or credentials needed.</p>
+<output id="result">Running…</output><p id="reason"></p>
+<form onsubmit="return false"><span id="chat-input">Example composer</span><button id="send-message-button" type="button">Send</button></form>
+<script>
+(async()=>{
+ const status=document.getElementById('result');
+ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const wait=async check=>{
+   for(let n=0;n<120;n++){if(check())return;await pause(100)}
+   throw Error('Timed out waiting for '+check.toString());
+ };
+ try{
+   if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('Run from a dedicated local test server.');
+   const phase=location.search;
+   const src=new URL('../metrics-bar.js',location.href).href;
+   const dbName='owui-metrics-browser-timing-test-'+location.port;
+   // Isolate this test from any actual Metrics Bar installation.
+   const raw=await (await fetch(src)).text();
+   const code=raw.replace('contextByModel: {}','contextByModel: {"test":65536}').replace('owui-metrics-browser-timing',dbName)
+     .replaceAll('owui-metrics:','test-fixture:');
+   history.replaceState(null,'','/c/metrics-browser'+phase);
+   const usage={prompt_tokens:11849,completion_tokens:2187,total_tokens:14036};
+   const saved={chat:{history:{currentId:'reply',messages:{reply:{role:'assistant',model:'test',usage}}}}};
+   window.fetch=async()=>new Response(JSON.stringify(saved),{status:200});
+   window.WebSocket=class extends EventTarget{constructor(){super();this.url='ws://'+location.host+'/socket.io/'}};
+   const script=document.createElement('script');script.textContent=code;document.head.append(script);
+   const root=()=>document.querySelector('owui-metrics-bar')?.shadowRoot;
+   await wait(()=>root()?.getElementById('total')?.textContent==='Σ 14,036');
+   const text=()=>root().getElementById('timing-status').textContent;
+   const change=url=>location.replace('/tests/browser.html'+url);
+   if(phase==='?verify'){
+     await wait(()=>text()==='Restored locally');
+     root().getElementById('details-toggle').click();
+     if(!root().getElementById('breakdown').textContent.includes('Elapsed'))throw Error('No elapsed time');
+     const panel=root().getElementById('breakdown').textContent;
+     if(!panel.includes('37,144') || !panel.includes('65,536 tokens (configured)'))throw Error('Missing call totals or context: '+panel);
+     if(!root().textContent.includes('21.4%'))throw Error('Incorrect percentage');
+     window.confirm=()=>true;
+     root().getElementById('clear-timing').click();
+     await wait(()=>text()==='History cleared');
+     return change('?empty');
+   }
+   if(phase==='?empty'){
+     await pause(400);
+     if(text()==='Restored locally' || root().getElementById('first').textContent)throw Error('Timing still present');
+     root().getElementById('details-toggle').click();
+     if(root().getElementById('breakdown').textContent.includes('37,144'))throw Error('Call history still present');
+     status.textContent='PASS · Saved, reloaded, restored and cleared in native IndexedDB';
+     return;
+   }
+   document.getElementById('send-message-button').click();
+   const socket=new WebSocket();
+   const emit=data=>socket.dispatchEvent(new MessageEvent('message',{data:'42'+JSON.stringify(['events',
+     {chat_id:'metrics-browser',message_id:'reply',data:{type:'chat:completion',data}}])}));
+   const stop=document.createElement('span');stop.id='stop-response-button';document.body.append(stop);
+   await pause(550);emit({id:'chatcmpl-1',content:'test',usage:{prompt_tokens:10810,completion_tokens:544,total_tokens:11354}});
+   emit({id:'chatcmpl-2',usage:{prompt_tokens:11380,completion_tokens:374,total_tokens:11754}});
+   emit({id:'chatcmpl-3',usage});
+   await pause(550);emit({done:true,model:'test',usage});stop.remove();
+   await wait(()=>text()==='Saved locally');
+   change('?verify');
+ }catch(error){
+   status.textContent='FAIL';document.getElementById('reason').textContent=error.message;
+ }
+})();
+</script></html>

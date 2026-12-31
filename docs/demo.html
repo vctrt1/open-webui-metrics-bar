@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open WebUI Metrics Bar · Offline demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111418;color:#e4ebef;font:16px/1.55 system-ui}
+body.light{background:#f7f9fc;color:#1c2835}main{margin:7vh auto;width:min(94%,820px)}
+header,nav,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+small{letter-spacing:.14em;font-weight:700;color:#20ab98}h1{font-size:clamp(24px,4vw,37px);letter-spacing:-.04em;margin:8px 0 24px}
+button{border:1px solid #83949b66;color:inherit;background:transparent;border-radius:20px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{border-color:#16b89f}button:first-child{background:#75e1cc;color:#102c30;border-color:transparent}
+section{margin:32px 0;border:1px solid #8696a54d;border-radius:22px;padding:24px}
+article{min-height:180px}p{max-width:640px}form{padding:18px;border-radius:18px;background:#8496a51a;justify-content:space-between}
+#chat-input{opacity:.65}footer{font-size:14px;opacity:.73}#toggle{display:none}
+</style>
+<body class="dark"><main><header><small>OFFLINE DEMO &nbsp; / &nbsp; 1.0.0</small><button id="theme">Switch theme</button></header>
+<h1>Open WebUI Metrics Bar</h1>
+<nav><button id="play">Replay generation</button><button id="example">Three-call example</button><button id="mirror">Show plugin result</button></nav>
+<section><article><b>Assistant</b>
+<div id="wrap"><button id="toggle" aria-label="Toggle status history"></button><div><div class="status-description"></div></div></div>
+<p id="answer"></p></article>
+<form><span id="chat-input">Send a message</span><span aria-hidden="true">↑</span></form>
+</section><footer>Simulated chat with sample data. The bar runs locally using the included script. No model or sign-in required.</footer></main>
+<script>
+const answer=document.querySelector('#answer'),row=document.querySelector('.status-description');
+const sample='An index helps a database find a row without reading every record. For example, an index on an email column can make sign-in lookups faster. Each additional index also takes space and adds work when a row changes.';
+const statusText='⬆︎ 1,281 · ⬇︎ 428 · Σ 1,709 · 🧠 193 · 📐 1.7k/65.5k (3%) · ⏱ 7.2s · ⚡ 59.5 t/s';
+document.querySelector('#theme').onclick=()=>{document.body.classList.toggle('light');document.body.classList.toggle('dark')};
+</script>
+<script src="demo-runtime.js"></script>
+</html>
