@@ -8,6 +8,9 @@ Keep the latest reply’s token counts, speed and timing next to the message box
 
 **Try it offline.** Extract the entire ZIP and open [docs/demo.html](docs/demo.html) in a browser. Choose **Three-call example** to open the breakdown. You can also replay a simulated response, switch themes or preview a plugin result. The example uses the real renderer with a simulated event source. It never connects to a server. The image above is an illustration.
 
+> **AI disclosure**  
+> Open WebUI Metrics Bar was created, tested and validated with AI assistance.
+
 ## Credit
 
 Thanks to [SmetDenis](https://github.com/SmetDenis) for creating [Token Usage & Cost Display](https://github.com/SmetDenis/openwebui-token-usage-display). This project started with a simple goal of keeping that filter’s statistics in view while reading long replies.
